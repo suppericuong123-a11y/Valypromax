@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPHYSICS - Vật Lý 11</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #061326;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 22px 15px;
+  text-align: center;
+  background: linear-gradient(135deg,#071b35,#102f58);
+  border-bottom: 2px solid #31c8ff;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle,#000 25%,#173c69 45%,#42cfff 70%,#000 75%);
+  box-shadow: 0 0 25px #16bfff;
+}
+
+header h1 {
+  margin-top: 12px;
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: #53d8ff;
+}
+
+header p {
+  margin-top: 8px;
+  color: #d7eaff;
+}
+
+.container {
+  width: min(950px, 94%);
+  margin: 25px auto;
+}
+
+.panel {
+  background: #102442;
+  border: 1px solid #28517c;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 20px #0005;
+}
+
+h2 {
+  color: #59d8ff;
+  margin-bottom: 15px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.menu-card {
+  padding: 22px 12px;
+  background: linear-gradient(145deg,#153b65,#0b1d36);
+  border: 1px solid #3678a8;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px #22bfff77;
+}
+
+.menu-card .symbol {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.menu-card h3 {
+  color: #64dcff;
+  margin-bottom: 8px;
+}
+
+.menu-card p {
+  font-size: 13px;
+  color: #d1e3f5;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  background: #078bc4;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 3px;
+}
+
+button:hover {
+  background: #13b9ed;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.lesson-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #17385d;
+  border: 1px solid #3678a8;
+  padding: 16px;
+  margin: 10px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.question {
+  background: #0b1c33;
+  border: 1px solid #28517c;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.question h3 {
+  margin-bottom: 12px;
+  color: #75dcff;
+  font-size: 16px;
+}
+
+.option {
+  display: block;
+  background: #17314f;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option input {
+  margin-right: 8px;
+}
+
+.option:has(input:checked) {
+  background: #14577a;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #4383ad;
+  background: #07172b;
+  color: white;
+  font-size: 16px;
+}
+
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #79dcff;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.progress {
+  height: 9px;
+  background: #263d57;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #21c8ff;
+  transition: .3s;
+}
+
+#result {
+  text-align: center;
+  padding: 25px;
+}
+
+#result h2 {
+  font-size: 30px;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  z-index: 1000;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+.lights {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin: 10px;
+}
+
+.light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #45eaff;
+  box-shadow: 0 0 12px #45eaff;
+  animation: blink 1s infinite alternate;
+}
+
+.light:nth-child(2n) {
+  animation-delay: .5s;
+  background: #ffe66d;
+  box-shadow: 0 0 12px #ffe66d;
+}
+
+@keyframes blink {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+footer {
+  text-align: center;
+  color: #91aeca;
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"></div>
+  <h1>CPHYSICS</h1>
+  <p>VẬT LÝ 11 · KẾT NỐI TRI THỨC</p>
+  <div class="lights">
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+  </div>
+</header>
+
+<main class="container">
+
+<section id="home">
+  <div class="panel">
+    <h2>Xin chào các senpai!</h2>
+    <p>Chào mừng đến với hệ thống luyện tập Vật Lý 11 CPHYSICS.</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card" onclick="showLessons()">
+      <div class="symbol">📘</div>
+      <h3>CƠ BẢN</h3>
+      <p>Luyện tập theo từng bài học</p>
+    </div>
+
+    <div class="menu-card" onclick="showHard()">
+      <div class="symbol">🔥</div>
+      <h3>KHÓ</h3>
+      <p>5 đề thử thách nâng cao</p>
+    </div>
+
+    <div class="menu-card" onclick="showGoat()">
+      <div class="symbol">🐐</div>
+      <h3>LÀM ĐƯỢC LÀ GOAT 10 LÝ</h3>
+      <p>Khu vực thử thách đặc biệt</p>
+    </div>
+  </div>
+</section>
+
+<section id="lessonPage" class="hidden">
+  <div class="panel">
+    <h2>📘 DANH SÁCH BÀI HỌC</h2>
+    <div id="lessonList"></div>
+    <button onclick="goHome()">← Trang chủ</button>
+  </div>
+</section>
+
+<section id="hardPage" class="hidden">
+  <div class="panel">
+    <h2>🔥 ĐỀ NÂNG CAO</h2>
+    <div id="hardList"></div>
+    <button onclick="goHome()">← Trang chủ</button>
+  </div>
+</section>
+
+<section id="goatPage" class="hidden">
+  <div class="panel">
+    <h2>🐐 GOAT 10 LÝ</h2>
+    <p>Khu vực này sẽ được bổ sung sau.</p>
+    <button onclick="goHome()">← Trang chủ</button>
+  </div>
+</section>
+
+<section id="quizPage" class="hidden">
+  <div class="panel">
+    <div class="top-info">
+      <span id="quizTitle">BÀI KIỂM TRA</span>
+      <span id="timer">30:00</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div id="quizContent"></div>
+
+    <button onclick="submitQuiz()">NỘP BÀI</button>
+    <button onclick="backToList()">← Quay lại</button>
+  </div>
+</section>
+
+<section id="resultPage" class="hidden">
+  <div class="panel" id="result"></div>
+</section>
+
+</main>
+
+<footer>CPHYSICS © 2026 · HỌC TẬP VẬT LÝ 11</footer>
+
+<script>
+const lessons = {
+  8: {
+    title: "Bài 8 – Mô tả sóng",
+    mcq: [
+      {q:"Sóng cơ là gì?",o:["Sự lan truyền dao động trong môi trường vật chất","Sự chuyển dời vật chất","Sự truyền nhiệt","Dòng chuyển động electron"],a:0},
+      {q:"Sóng cơ không truyền được trong môi trường nào?",o:["Chất rắn","Chất lỏng","Chất khí","Chân không"],a:3},
+      {q:"Sóng truyền năng lượng thông qua sự lan truyền của?",o:["Vật chất","Dao động","Electron","Nguyên tử"],a:1},
+      {q:"Đại lượng đặc trưng cho số dao động trong một giây là?",o:["Chu kì","Biên độ","Tần số","Bước sóng"],a:2},
+      {q:"Đơn vị của tần số là?",o:["m","s","Hz","m/s"],a:2},
+      {q:"Công thức liên hệ giữa tốc độ, bước sóng và tần số là?",o:["v = λf","v = λ/f","v = f/λ","v = λT"],a:0},
+      {q:"Chu kì sóng được tính bằng?",o:["T = f","T = 1/f","T = λf","T = vλ"],a:1},
+      {q:"Hai điểm gần nhau nhất dao động cùng pha trên phương truyền sóng cách nhau?",o:["λ/2","λ","2λ","λ/4"],a:1},
+      {q:"Biên độ sóng là?",o:["Tốc độ truyền sóng","Độ lệch cực đại của phần tử môi trường","Khoảng cách giữa hai đỉnh sóng","Số dao động"],a:1},
+      {q:"Bước sóng là quãng đường sóng truyền trong?",o:["Một giây","Một chu kì","Nửa chu kì","Một phút"],a:1},
+      {q:"Sóng ngang có phương dao động?",o:["Vuông góc phương truyền sóng","Trùng phương truyền sóng","Bất kì","Không xác định"],a:0},
+      {q:"Sóng dọc có phương dao động?",o:["Vuông góc phương truyền sóng","Trùng phương truyền sóng","Nằm ngang","Thẳng đứng"],a:1}
+    ],
+    tf: [
+      {q:"Sóng cơ truyền được trong chân không.",a:false},
+      {q:"Sóng truyền năng lượng.",a:true},
+      {q:"Bước sóng là quãng đường sóng truyền trong một chu kì.",a:true},
+      {q:"Sóng ngang có phương dao động trùng với phương truyền sóng.",a:false},
+      {q:"Tần số có đơn vị là Hz.",a:true},
+      {q:"Mọi phần tử môi trường đều chuyển động theo sóng đến nơi khác.",a:false},
+      {q:"Tốc độ truyền sóng phụ thuộc môi trường.",a:true},
+      {q:"Chu kì và tần số là hai đại lượng nghịch đảo.",a:true}
+    ],
+    short: [
+      {q:"Sóng có tần số 5 Hz. Tính chu kì (s).",a:0.2},
+      {q:"Sóng có bước sóng 2 m, tần số 3 Hz. Tính tốc độ (m/s).",a:6},
+      {q:"Trong 10 giây, nguồn thực hiện 50 dao động. Tính tần số (Hz).",a:5},
+      {q:"Sóng truyền với tốc độ 20 m/s, tần số 4 Hz. Tính bước sóng (m).",a:5}
+    ]
+  },
+
+  12: {
+    title: "Bài 12 – Giao thoa sóng",
+    mcq: [
+      {q:"Giao thoa sóng là hiện tượng?",o:["Hai sóng gặp nhau tạo ra sự tăng cường và triệt tiêu","Sóng bị phản xạ","Sóng đổi tần số","Sóng truyền trong chân không"],a:0},
+      {q:"Điều kiện hai nguồn kết hợp là?",o:["Cùng biên độ","Cùng tần số và độ lệch pha không đổi","Cùng tốc độ","Cùng bước sóng trong mọi môi trường"],a:1},
+      {q:"Hai sóng cùng pha gặp nhau tạo?",o:["Cực tiểu","Cực đại","Không dao động","Sóng dọc"],a:1},
+      {q:"Hai sóng ngược pha gặp nhau tạo?",o:["Cực đại","Cực tiểu","Sóng ngang","Không xác định"],a:1},
+      {q:"Điều kiện cực đại giao thoa của hai nguồn cùng pha là?",o:["d2-d1=kλ","d2-d1=(k+1/2)λ","d2+d1=kλ","d2+d1=(k+1/2)λ"],a:0},
+      {q:"Điều kiện cực tiểu giao thoa của hai nguồn cùng pha là?",o:["d2-d1=kλ","d2-d1=(k+1/2)λ","d2+d1=kλ","d2+d1=2kλ"],a:1},
+      {q:"Khoảng cách giữa hai cực đại liên tiếp trên đoạn nối hai nguồn là?",o:["λ","λ/2","2λ","λ/4"],a:1},
+      {q:"Vị trí hai nguồn thường được kí hiệu là?",o:["S1 và S2","A và B","M và N","O và I"],a:0},
+      {q:"Hiệu đường đi được xác định bằng?",o:["d1+d2","d1-d2","d1×d2","d1/d2"],a:1},
+      {q:"Tại điểm cực đại, hai sóng đến điểm đó?",o:["Cùng pha","Ngược pha","Lệch pha bất kì","Không có sóng"],a:0},
+      {q:"Nếu hiệu đường đi bằng 0 với hai nguồn cùng pha thì điểm đó?",o:["Cực tiểu","Cực đại","Không dao động","Không xác định"],a:1},
+      {q:"Đơn vị của bước sóng là?",o:["Hz","s","m","m/s"],a:2}
+    ],
+    tf: [
+      {q:"Hai nguồn kết hợp có cùng tần số.",a:true},
+      {q:"Hai nguồn cùng pha luôn tạo cực tiểu tại trung điểm.",a:false},
+      {q:"Cực đại giao thoa xảy ra khi hiệu đường đi bằng số nguyên lần bước sóng.",a:true},
+      {q:"Cực tiểu giao thoa xảy ra khi hiệu đường đi bằng nửa nguyên lần bước sóng.",a:true},
+      {q:"Giao thoa là bằng chứng đặc trưng của tính chất sóng.",a:true},
+      {q:"Hai nguồn bất kì đều là hai nguồn kết hợp.",a:false},
+      {q:"Hai sóng ngược pha có thể triệt tiêu nhau.",a:true},
+      {q:"Hiệu đường đi có thể bằng 0.",a:true}
+    ],
+    short: [
+      {q:"Bước sóng 4 cm. Tính hiệu đường đi cực đại bậc 2 (cm).",a:8},
+      {q:"Hai điểm cách nhau 10 cm, bước sóng 2 cm. Tính số bước sóng.",a:5},
+      {q:"Tần số 50 Hz, tốc độ 2 m/s. Tính bước sóng (m).",a:0.04},
+      {q:"Bước sóng 6 cm. Hiệu đường đi cực tiểu ứng với k=1 là bao nhiêu (cm)?",a:9}
+    ]
+  },
+
+  13: {
+    title: "Bài 13 – Sóng dừng",
+    mcq: [
+      {q:"Sóng dừng hình thành do sự giao thoa giữa?",o:["Hai sóng cùng chiều","Sóng tới và sóng phản xạ","Hai sóng khác tần số","Hai sóng bất kì"],a:1},
+      {q:"Nút sóng là điểm?",o:["Dao động cực đại","Đứng yên","Có biên độ lớn nhất","Truyền nhanh nhất"],a:1},
+      {q:"Bụng sóng là điểm?",o:["Dao động cực đại","Đứng yên","Không dao động","Có biên độ bằng 0"],a:0},
+      {q:"Khoảng cách giữa hai nút liên tiếp là?",o:["λ","λ/2","λ/4","2λ"],a:1},
+      {q:"Khoảng cách từ nút đến bụng liền kề là?",o:["λ","λ/2","λ/4","2λ"],a:2},
+      {q:"Một đầu cố định của dây là?",o:["Bụng sóng","Nút sóng","Điểm bất kì","Không có sóng"],a:1},
+      {q:"Điều kiện có sóng dừng trên dây hai đầu cố định là?",o:["L=kλ/2","L=kλ","L=(k+1/2)λ","L=λ/4"],a:0},
+      {q:"Tần số cơ bản là?",o:["Tần số nhỏ nhất","Tần số lớn nhất","Tần số bất kì","Hai lần tần số"],a:0},
+      {q:"Trên dây hai đầu cố định, hai đầu dây là?",o:["Bụng","Nút","Một nút một bụng","Không xác định"],a:1},
+      {q:"Sóng dừng có đặc điểm?",o:["Có nút và bụng cố định","Không có dao động","Truyền năng lượng liên tục theo một chiều","Không có giao thoa"],a:0},
+      {q:"Nếu dây có 3 bụng sóng thì có bao nhiêu nút tính cả hai đầu?",o:["2","3","4","5"],a:2},
+      {q:"Khoảng cách giữa hai bụng liên tiếp là?",o:["λ/4","λ/2","λ","2λ"],a:1}
+    ],
+    tf: [
+      {q:"Nút sóng là điểm có biên độ dao động bằng 0.",a:true},
+      {q:"Bụng sóng là điểm đứng yên.",a:false},
+      {q:"Hai nút liên tiếp cách nhau nửa bước sóng.",a:true},
+      {q:"Nút và bụng liền kề cách nhau một phần tư bước sóng.",a:true},
+      {q:"Sóng dừng có các nút cố định.",a:true},
+      {q:"Sóng dừng không liên quan đến giao thoa.",a:false},
+      {q:"Hai đầu dây cố định là hai nút.",a:true},
+      {q:"Tần số cơ bản là tần số nhỏ nhất tạo sóng dừng.",a:true}
+    ],
+    short: [
+      {q:"Dây dài 1 m có 2 bụng sóng. Tính bước sóng (m).",a:1},
+      {q:"Bước sóng 0,8 m. Tính khoảng cách hai nút liên tiếp (m).",a:0.4},
+      {q:"Tốc độ sóng 40 m/s, bước sóng 2 m. Tính tần số (Hz).",a:20},
+      {q:"Khoảng cách nút đến bụng gần nhất là 10 cm. Tính bước sóng (cm).",a:40}
+    ]
+  }
+};
+</script>
+
+<script>
+let activeIsHard = false;
+let currentLesson = null;
+let timerInterval = null;
+let timeLeft = 30 * 60;
+
+// Năm đề nâng cao sử dụng ngân hàng câu hỏi tổng hợp.
+// Có thể thay bằng ngân hàng câu hỏi riêng sau này.
+const hardLessons = [
+  {key:8, title:"Nâng cao 1 – Tổng hợp đại lượng sóng"},
+  {key:12, title:"Nâng cao 2 – Giao thoa sóng"},
+  {key:13, title:"Nâng cao 3 – Sóng dừng"},
+  {key:8, title:"Nâng cao 4 – Vận dụng tổng hợp"},
+  {key:12, title:"Nâng cao 5 – Thử thách Chủ đề 2"}
+];
+
+function hideAll() {
+  [
+    "home",
+    "lessonPage",
+    "hardPage",
+    "goatPage",
+    "quizPage",
+    "resultPage"
+  ].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function showLessons() {
+  clearInterval(timerInterval);
+  hideAll();
+
+  const list = document.getElementById("lessonList");
+
+  list.innerHTML = `
+    <button class="lesson-button" onclick="startQuiz(8)">
+      BÀI 8 – MÔ TẢ SÓNG
+    </button>
+
+    <button class="lesson-button" onclick="startQuiz(12)">
+      BÀI 12 – GIAO THOA SÓNG
+    </button>
+
+    <button class="lesson-button" onclick="startQuiz(13)">
+      BÀI 13 – SÓNG DỪNG
+    </button>
+  `;
+
+  document.getElementById("lessonPage").classList.remove("hidden");
+}
+
+function showHard() {
+  clearInterval(timerInterval);
+  hideAll();
+
+  const list = document.getElementById("hardList");
+
+  list.innerHTML = "";
+
+  hardLessons.forEach((item, index) => {
+    list.innerHTML += `
+      <button class="lesson-button"
+        onclick="startHardQuiz(${index + 1})">
+        🔥 ${item.title}
+      </button>
+    `;
+  });
+
+  document.getElementById("hardPage").classList.remove("hidden");
+}
+
+function showGoat() {
+  clearInterval(timerInterval);
+  hideAll();
+  document.getElementById("goatPage").classList.remove("hidden");
+}
+
+function startQuiz(id) {
+  const lesson = lessons[id];
+
+  if (!lesson) {
+    alert("Không tìm thấy bài học!");
+    return;
+  }
+
+  activeIsHard = false;
+  currentLesson = {
+    ...lesson,
+    title: lesson.title
+  };
+
+  startActiveQuiz();
+}
+
+function startHardQuiz(number) {
+  const item = hardLessons[number - 1];
+
+  if (!item) {
+    alert("Không tìm thấy đề nâng cao!");
+    return;
+  }
+
+  const lesson = lessons[item.key];
+
+  if (!lesson) {
+    alert("Dữ liệu đề chưa được tạo!");
+    return;
+  }
+
+  activeIsHard = true;
+
+  currentLesson = {
+    ...lesson,
+    title: item.title
+  };
+
+  startActiveQuiz();
+}
+
+function backToList() {
+  clearInterval(timerInterval);
+
+  if (activeIsHard) {
+    showHard();
+  } else {
+    showLessons();
+  }
+}
+</script>
+
+<script>
+let submitted = false;
+
+function startActiveQuiz() {
+  clearInterval(timerInterval);
+  submitted = false;
+  timeLeft = 30 * 60;
+
+  hideAll();
+  document.getElementById("quizPage").classList.remove("hidden");
+  document.getElementById("quizTitle").textContent = currentLesson.title;
+
+  renderQuiz();
+  updateTimer();
+  updateProgress();
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+
+    if (timeLeft <= 0) {
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function renderQuiz() {
+  const content = document.getElementById("quizContent");
+  let html = "";
+
+  html += "<h2>PHẦN I – TRẮC NGHIỆM</h2>";
+
+  currentLesson.mcq.forEach((q, i) => {
+    html += `
+      <div class="question">
+        <h3>Câu ${i + 1}. ${q.q}</h3>
+        ${q.o.map((option, j) => `
+          <label class="option">
+            <input type="radio"
+              name="mcq${i}"
+              value="${j}"
+              onchange="updateProgress()">
+            ${String.fromCharCode(65 + j)}. ${option}
+          </label>
+        `).join("")}
+      </div>
+    `;
+  });
+
+  html += "<h2>PHẦN II – ĐÚNG / SAI</h2>";
+
+  for (let group = 0; group < 2; group++) {
+    html += `
+      <div class="question">
+        <h3>Nhóm ${group + 1}</h3>
+    `;
+
+    for (let j = 0; j < 4; j++) {
+      const index = group * 4 + j;
+      const q = currentLesson.tf[index];
+
+      html += `
+        <p style="margin:12px 0">
+          ${String.fromCharCode(97 + j)}. ${q.q}
+        </p>
+
+        <label class="option">
+          <input type="radio"
+            name="tf${index}"
+            value="true"
+            onchange="updateProgress()">
+          Đúng
+        </label>
+
+        <label class="option">
+          <input type="radio"
+            name="tf${index}"
+            value="false"
+            onchange="updateProgress()">
+          Sai
+        </label>
+      `;
+    }
+
+    html += "</div>";
+  }
+
+  html += "<h2>PHẦN III – TRẢ LỜI NGẮN</h2>";
+
+  currentLesson.short.forEach((q, i) => {
+    html += `
+      <div class="question">
+        <h3>Câu ${i + 1}. ${q.q}</h3>
+        <input
+          class="answer-input"
+          type="text"
+          inputmode="decimal"
+          id="short${i}"
+          placeholder="Nhập đáp án..."
+          oninput="updateProgress()">
+      </div>
+    `;
+  });
+
+  content.innerHTML = html;
+}
+
+function updateTimer() {
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  document.getElementById("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+function updateProgress() {
+  if (!currentLesson) return;
+
+  const mcqAnswered = currentLesson.mcq.filter((q, i) =>
+    document.querySelector(`input[name="mcq${i}"]:checked`)
+  ).length;
+
+  const tfAnswered = currentLesson.tf.filter((q, i) =>
+    document.querySelector(`input[name="tf${i}"]:checked`)
+  ).length;
+
+  const shortAnswered = currentLesson.short.filter((q, i) => {
+    const input = document.getElementById(`short${i}`);
+    return input && input.value.trim() !== "";
+  }).length;
+
+  const total = 24;
+  const answered = mcqAnswered + tfAnswered + shortAnswered;
+
+  document.getElementById("progressBar").style.width =
+    (answered / total * 100) + "%";
+}
+
+function submitQuiz() {
+  if (submitted) return;
+
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let mcqScore = 0;
+  let tfScore = 0;
+  let shortScore = 0;
+
+  let mcqCorrect = 0;
+  let tfCorrect = 0;
+  let shortCorrect = 0;
+
+  currentLesson.mcq.forEach((q, i) => {
+    const selected = document.querySelector(
+      `input[name="mcq${i}"]:checked`
+    );
+
+    if (selected && Number(selected.value) === q.a) {
+      mcqScore += 0.25;
+      mcqCorrect++;
+    }
+  });
+
+  currentLesson.tf.forEach((q, i) => {
+    const selected = document.querySelector(
+      `input[name="tf${i}"]:checked`
+    );
+
+    if (selected && (selected.value === "true") === q.a) {
+      tfScore += 0.5;
+      tfCorrect++;
+    }
+  });
+
+  currentLesson.short.forEach((q, i) => {
+    const input = document.getElementById(`short${i}`);
+
+    if (!input) return;
+
+    const value = Number(input.value.trim().replace(",", "."));
+
+    if (input.value.trim() !== "" && Number.isFinite(value)) {
+      const tolerance = Math.max(
+        Math.abs(q.a) * 0.005,
+        0.0001
+      );
+
+      if (Math.abs(value - q.a) <= tolerance) {
+        shortScore += 0.75;
+        shortCorrect++;
+      }
+    }
+  });
+
+  const score = Math.min(
+    10,
+    Math.round((mcqScore + tfScore + shortScore) * 100) / 100
+  );
+
+  let message = "";
+
+  if (score === 10) {
+    message = "GOAT 🐐";
+  } else if (score >= 8) {
+    message = "Cố lên 1 chút nữa thôi, tí thì thành GOAT rồi!";
+  } else if (score < 5) {
+    message = "Cần cố gắng hơn!";
+  } else {
+    message = "Tày!";
+  }
+
+  hideAll();
+
+  const result = document.getElementById("result");
+
+  result.innerHTML = `
+    <h2>KẾT QUẢ BÀI LÀM</h2>
+
+    <p style="font-size:20px;margin:20px 0">
+      ${currentLesson.title}
+    </p>
+
+    <p style="font-size:52px;color:#55ddff;font-weight:bold">
+      ${score.toFixed(2)}/10
+    </p>
+
+    <h2>${message}</h2>
+
+    <div class="question">
+      <p>Trắc nghiệm: ${mcqCorrect}/12 câu – ${mcqScore.toFixed(2)} điểm</p>
+      <p>Đúng/Sai: ${tfCorrect}/8 ý – ${tfScore.toFixed(2)} điểm</p>
+      <p>Trả lời ngắn: ${shortCorrect}/4 câu – ${shortScore.toFixed(2)} điểm</p>
+    </div>
+
+    <button onclick="backToList()">LÀM ĐỀ KHÁC</button>
+    <button onclick="goHome()">TRANG CHỦ</button>
+  `;
+
+  document.getElementById("resultPage").classList.remove("hidden");
+}
+
+function createSnow() {
+  for (let i = 0; i < 35; i++) {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = (Math.random() * 8) + "s";
+
+    document.body.appendChild(snow);
+  }
+}
+
+createSnow();
+</script>
+
+</body>
+</html>
